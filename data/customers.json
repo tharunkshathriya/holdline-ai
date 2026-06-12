@@ -1,0 +1,354 @@
+[
+  {
+    "id": "cus_001",
+    "name": "Mia Torres",
+    "email": "mia.torres@example.com",
+    "tier": "standard",
+    "joinedAt": "2024-03-11",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1001",
+        "placedAt": "2026-05-30",
+        "status": "delivered",
+        "deliveredAt": "2026-06-04",
+        "shippingFee": 6.99,
+        "paymentMethod": "Visa •••• 4242",
+        "items": [
+          { "id": "itm_1", "name": "Cumulus Throw Blanket", "price": 64.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false },
+          { "id": "itm_2", "name": "Stoneware Mug Set (4)", "price": 25.97, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_002",
+    "name": "James Okafor",
+    "email": "james.okafor@example.com",
+    "tier": "standard",
+    "joinedAt": "2023-08-19",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1002",
+        "placedAt": "2026-04-26",
+        "status": "delivered",
+        "deliveredAt": "2026-05-02",
+        "shippingFee": 0,
+        "paymentMethod": "Mastercard •••• 8810",
+        "items": [
+          { "id": "itm_1", "name": "Drift Linen Duvet Cover", "price": 148.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_003",
+    "name": "Priya Raman",
+    "email": "priya.raman@example.com",
+    "tier": "gold",
+    "joinedAt": "2022-01-05",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [{ "date": "2025-09-14", "amount": 42.5 }],
+    "orders": [
+      {
+        "id": "ORD-1003",
+        "placedAt": "2026-04-29",
+        "status": "delivered",
+        "deliveredAt": "2026-05-05",
+        "shippingFee": 0,
+        "paymentMethod": "Amex •••• 1005",
+        "items": [
+          { "id": "itm_1", "name": "Halo Reading Lamp", "price": 89.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false },
+          { "id": "itm_2", "name": "Walnut Side Table", "price": 119.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_004",
+    "name": "Dmitri Volkov",
+    "email": "dmitri.volkov@example.com",
+    "tier": "standard",
+    "joinedAt": "2024-11-02",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1004",
+        "placedAt": "2026-06-01",
+        "status": "delivered",
+        "deliveredAt": "2026-06-06",
+        "shippingFee": 4.99,
+        "paymentMethod": "Visa •••• 7731",
+        "items": [
+          { "id": "itm_1", "name": "Aurora Wool Coat — Clearance", "price": 139.0, "qty": 1, "finalSale": true, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_005",
+    "name": "Sofia Marchetti",
+    "email": "sofia.marchetti@example.com",
+    "tier": "gold",
+    "joinedAt": "2021-06-23",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1005",
+        "placedAt": "2026-05-28",
+        "status": "delivered",
+        "deliveredAt": "2026-06-03",
+        "shippingFee": 0,
+        "paymentMethod": "Amex •••• 3344",
+        "items": [
+          { "id": "itm_1", "name": "Meridian Espresso Machine", "price": 499.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_006",
+    "name": "Ethan Caldwell",
+    "email": "ethan.caldwell@example.com",
+    "tier": "standard",
+    "joinedAt": "2023-02-14",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [
+      { "date": "2025-08-21", "amount": 38.0 },
+      { "date": "2025-12-03", "amount": 76.49 },
+      { "date": "2026-03-17", "amount": 54.0 }
+    ],
+    "orders": [
+      {
+        "id": "ORD-1006",
+        "placedAt": "2026-06-02",
+        "status": "delivered",
+        "deliveredAt": "2026-06-07",
+        "shippingFee": 5.99,
+        "paymentMethod": "Visa •••• 9921",
+        "items": [
+          { "id": "itm_1", "name": "Trailhead Daypack 22L", "price": 78.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_007",
+    "name": "Hana Yoshida",
+    "email": "hana.yoshida@example.com",
+    "tier": "standard",
+    "joinedAt": "2025-01-30",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1007",
+        "placedAt": "2026-06-05",
+        "status": "delivered",
+        "deliveredAt": "2026-06-05",
+        "shippingFee": 0,
+        "paymentMethod": "Visa •••• 5512",
+        "items": [
+          { "id": "itm_1", "name": "Interior Styling Masterclass (Video Download)", "price": 49.0, "qty": 1, "finalSale": false, "digital": true, "downloaded": true }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_008",
+    "name": "Lucas Brennan",
+    "email": "lucas.brennan@example.com",
+    "tier": "standard",
+    "joinedAt": "2024-07-08",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1008",
+        "placedAt": "2026-06-09",
+        "status": "shipped",
+        "deliveredAt": null,
+        "shippingFee": 7.99,
+        "paymentMethod": "Mastercard •••• 6620",
+        "items": [
+          { "id": "itm_1", "name": "Cascade Rain Shell", "price": 129.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_009",
+    "name": "Amara Diallo",
+    "email": "amara.diallo@example.com",
+    "tier": "standard",
+    "joinedAt": "2025-10-12",
+    "flagged": true,
+    "flagNote": "Account under fraud watch since 2026-05-20 (chargeback pattern).",
+    "refundHistory": [{ "date": "2026-04-02", "amount": 95.0 }],
+    "orders": [
+      {
+        "id": "ORD-1009",
+        "placedAt": "2026-06-04",
+        "status": "delivered",
+        "deliveredAt": "2026-06-08",
+        "shippingFee": 0,
+        "paymentMethod": "Visa •••• 0098",
+        "items": [
+          { "id": "itm_1", "name": "Solstice Table Lamp", "price": 72.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_010",
+    "name": "Noah Lindqvist",
+    "email": "noah.lindqvist@example.com",
+    "tier": "standard",
+    "joinedAt": "2023-12-01",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1010",
+        "placedAt": "2026-05-29",
+        "status": "delivered",
+        "deliveredAt": "2026-06-03",
+        "shippingFee": 5.99,
+        "paymentMethod": "Visa •••• 3307",
+        "items": [
+          { "id": "itm_1", "name": "Fjord Ceramic Vase — Clearance", "price": 45.0, "qty": 1, "finalSale": true, "digital": false, "downloaded": false },
+          { "id": "itm_2", "name": "Birch Candle Trio", "price": 36.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_011",
+    "name": "Isabella Fontaine",
+    "email": "isabella.fontaine@example.com",
+    "tier": "standard",
+    "joinedAt": "2025-04-17",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1011",
+        "placedAt": "2026-06-06",
+        "status": "delivered",
+        "deliveredAt": "2026-06-10",
+        "shippingFee": 4.99,
+        "paymentMethod": "Mastercard •••• 4419",
+        "items": [
+          { "id": "itm_1", "name": "Petal Bath Towel Set", "price": 42.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_012",
+    "name": "Marcus Webb",
+    "email": "marcus.webb@example.com",
+    "tier": "standard",
+    "joinedAt": "2022-09-26",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [{ "date": "2025-07-11", "amount": 29.0 }],
+    "orders": [
+      {
+        "id": "ORD-1012",
+        "placedAt": "2026-05-09",
+        "status": "delivered",
+        "deliveredAt": "2026-05-14",
+        "shippingFee": 0,
+        "paymentMethod": "Visa •••• 2275",
+        "items": [
+          { "id": "itm_1", "name": "Ridgeline Hiking Boots", "price": 168.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_013",
+    "name": "Chen Wei",
+    "email": "chen.wei@example.com",
+    "tier": "standard",
+    "joinedAt": "2024-05-03",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1013",
+        "placedAt": "2026-05-06",
+        "status": "delivered",
+        "deliveredAt": "2026-05-12",
+        "shippingFee": 6.99,
+        "paymentMethod": "Visa •••• 8164",
+        "items": [
+          { "id": "itm_1", "name": "Tidal Desk Organizer", "price": 38.0, "qty": 2, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_014",
+    "name": "Olivia Hartmann",
+    "email": "olivia.hartmann@example.com",
+    "tier": "gold",
+    "joinedAt": "2021-11-15",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1014",
+        "placedAt": "2026-06-08",
+        "status": "delivered",
+        "deliveredAt": "2026-06-08",
+        "shippingFee": 0,
+        "paymentMethod": "Amex •••• 7702",
+        "items": [
+          { "id": "itm_1", "name": "Lightroom Preset Collection (Digital)", "price": 35.0, "qty": 1, "finalSale": false, "digital": true, "downloaded": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cus_015",
+    "name": "Gabriel Santos",
+    "email": "gabriel.santos@example.com",
+    "tier": "standard",
+    "joinedAt": "2025-08-22",
+    "flagged": false,
+    "flagNote": null,
+    "refundHistory": [],
+    "orders": [
+      {
+        "id": "ORD-1015",
+        "placedAt": "2026-06-07",
+        "status": "delivered",
+        "deliveredAt": "2026-06-11",
+        "shippingFee": 4.99,
+        "paymentMethod": "Visa •••• 1148",
+        "items": [
+          { "id": "itm_1", "name": "Ember Cast-Iron Skillet", "price": 58.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
+        ]
+      }
+    ]
+  }
+]
