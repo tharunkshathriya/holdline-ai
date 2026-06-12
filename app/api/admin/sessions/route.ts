@@ -3,7 +3,7 @@ import { listSessions } from "@/lib/store";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** GET /api/admin/sessions — full session list with reasoning logs (polled by the dashboard). */
+/** GET /api/admin/sessions - full session list with reasoning logs (polled by the dashboard). */
 export async function GET() {
   const sessions = listSessions().map((s) => ({
     id: s.id,

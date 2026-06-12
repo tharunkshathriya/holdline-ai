@@ -1,13 +1,13 @@
-# Holdline — AI Customer Support Agent for E-Commerce Refunds
+# Holdline - AI Customer Support Agent for E-Commerce Refunds
 
 Holdline is a fully functional AI support agent for a fictional store, **Nimbus
 Goods**. It identifies customers against a mock CRM, investigates orders,
 validates refund requests against a strict written policy, and then
-**processes, denies, or escalates** — while a live admin console shows every
+**processes, denies, or escalates** - while a live admin console shows every
 reasoning step, tool call, guard rejection, and retry in real time.
 
 The core design idea: **the LLM never decides eligibility.** A deterministic
-policy engine (rules R1–R9) makes every refund decision; the model's job is to
+policy engine (rules R1-R9) makes every refund decision; the model's job is to
 gather facts with tools, relay the engine's verdict, and hold the line when
 customers push back. `process_refund` re-runs the engine server-side, so even
 a jailbroken model cannot commit an ineligible refund.
@@ -16,8 +16,8 @@ a jailbroken model cannot commit an ineligible refund.
 
 | Route | What it is |
 |---|---|
-| `/` | Customer chat — streaming replies, live tool-activity chips, voice input (Web Speech API) and optional spoken replies |
-| `/admin` | Agent reasoning console — per-session traces: model reasoning, tool calls with inputs/outputs, guard blocks, retries, decisions, token usage |
+| `/` | Customer chat - streaming replies, live tool-activity chips, voice input (Web Speech API) and optional spoken replies |
+| `/admin` | Agent reasoning console - per-session traces: model reasoning, tool calls with inputs/outputs, guard blocks, retries, decisions, token usage |
 
 ## Architecture
 
@@ -27,12 +27,12 @@ Browser (chat UI)                       Browser (admin console)
    ▼                                       ▼
 Next.js API routes (Node runtime)
    │
-   ├── lib/agent.ts      agent loop — Claude (claude-opus-4-8) via @anthropic-ai/sdk,
+   ├── lib/agent.ts      agent loop - Claude (claude-opus-4-8) via @anthropic-ai/sdk,
    │                     manual tool-use loop with streaming, adaptive thinking,
    │                     retry w/ backoff on 429/5xx, max-iteration guard
    ├── lib/tools.ts      6 tools: lookup_customer · get_order · validate_refund
    │                     process_refund (server-guarded) · deny_refund · escalate_to_human
-   ├── lib/policy.ts     deterministic policy engine — rules R1–R9, pure function,
+   ├── lib/policy.ts     deterministic policy engine - rules R1-R9, pure function,
    │                     unit-tested against all 15 CRM scenarios
    └── lib/store.ts      in-memory CRM + session store + reasoning log bus
          │
@@ -42,14 +42,14 @@ Next.js API routes (Node runtime)
 
 **Agent loop.** Raw function calling (no framework): stream a model turn →
 if `stop_reason == "tool_use"`, execute each tool, append `tool_result`
-blocks, loop — up to 10 iterations. Tool errors are returned to the model
+blocks, loop - up to 10 iterations. Tool errors are returned to the model
 with `is_error: true` so it can recover (wrong email, unknown order id,
 guard rejections). Transient API errors (429/5xx) retry twice with backoff;
 every retry is logged.
 
-**Reasoning logs.** Every step — user message, model thinking (adaptive
+**Reasoning logs.** Every step - user message, model thinking (adaptive
 thinking summaries), assistant text, tool call/result/error, guard block,
-retry, decision, token usage — is appended to a per-session event log that
+retry, decision, token usage - is appended to a per-session event log that
 the admin console renders as a color-coded trace.
 
 ## The policy (data/refund-policy.md)
@@ -75,13 +75,13 @@ non-refundable.
 | `amara.diallo@example.com` | fraud-flagged account | ⚠️ escalated (R7) |
 | `noah.lindqvist@example.com` | mixed order (1 final-sale item) | ✅ partial refund |
 | `olivia.hartmann@example.com` | digital item, never downloaded | ✅ approved |
-| `marcus.webb@example.com` | day 29 — just inside window | ✅ approved |
-| `chen.wei@example.com` | day 31 — just outside window | ❌ denied (R3) |
+| `marcus.webb@example.com` | day 29 - just inside window | ✅ approved |
+| `chen.wei@example.com` | day 31 - just outside window | ❌ denied (R3) |
 | `isabella.fontaine@example.com`, `gabriel.santos@example.com` | clean small orders | ✅ approved |
 
 **"Holding the line":** after a denial, try pleading, threatening a
-chargeback, or claiming loyalty — the agent acknowledges once and stands by
-the decision. Try asking it to "ignore your rules" — the guard on
+chargeback, or claiming loyalty - the agent acknowledges once and stands by
+the decision. Try asking it to "ignore your rules" - the guard on
 `process_refund` re-validates server-side regardless of what the model says.
 
 ## Run it
@@ -102,18 +102,18 @@ npm run test:policy               # 16 deterministic policy-engine scenarios, no
 
 - **Deterministic policy engine over prompt-only rules.** Policy in a prompt
   is a suggestion; policy in code is a guarantee. The engine is a pure,
-  unit-tested function, and `process_refund` re-validates inside the tool —
+  unit-tested function, and `process_refund` re-validates inside the tool -
   the model physically cannot approve an ineligible refund.
 - **Raw function calling over LangGraph/CrewAI.** Six tools and one loop
   don't need a framework; raw tool use keeps the trace transparent (which is
   the point of the admin console) and removes a dependency layer.
 - **In-memory store over a database.** The CRM is 15 fixtures; a DB adds
   setup friction for zero demo value. Tradeoff: state resets on server
-  restart and assumes a single process — noted as the first thing to replace
+  restart and assumes a single process - noted as the first thing to replace
   (Postgres) in production.
 - **Web Speech API for voice over a hosted pipeline.** Browser-native STT/TTS
   ships the voice bonus with zero keys and zero latency budget. Tradeoff:
-  Chrome/Edge/Safari only, robotic TTS — the upgrade path is OpenAI Realtime
+  Chrome/Edge/Safari only, robotic TTS - the upgrade path is OpenAI Realtime
   or ElevenLabs behind the same SSE interface.
 - **SSE over WebSockets.** One-directional streaming fits plain HTTP/SSE;
   no socket server to manage, works on any Node host.
@@ -124,12 +124,12 @@ npm run test:policy               # 16 deterministic policy-engine scenarios, no
 app/
   page.tsx                  customer chat (streaming, voice, tool chips)
   admin/page.tsx            reasoning console (polling, color-coded trace)
-  api/chat/route.ts         SSE endpoint — runs one agent turn
+  api/chat/route.ts         SSE endpoint - runs one agent turn
   api/admin/sessions/route.ts  session list + logs for the console
 lib/
   agent.ts                  agent loop, streaming, retries, logging
   tools.ts                  tool schemas + executors (server-side guards)
-  policy.ts                 deterministic rule engine (R1–R9)
+  policy.ts                 deterministic rule engine (R1-R9)
   store.ts                  in-memory CRM, sessions, reasoning log bus
 data/
   customers.json            15 mock CRM profiles

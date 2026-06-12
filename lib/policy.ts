@@ -15,8 +15,8 @@ function daysBetween(fromISO: string, to: Date): number {
 }
 
 /**
- * Deterministic policy engine. The LLM never decides eligibility — it calls
- * this and relays the result. Rules mirror data/refund-policy.md (R1–R9).
+ * Deterministic policy engine. The LLM never decides eligibility - it calls
+ * this and relays the result. Rules mirror data/refund-policy.md (R1-R9).
  */
 export function validateRefund(
   customer: Customer,
@@ -44,7 +44,7 @@ export function validateRefund(
     passed: delivered,
     detail: delivered
       ? `Order delivered on ${order.deliveredAt}.`
-      : `Order status is "${order.status}" — only delivered orders are refundable (undelivered orders go to cancellation).`,
+      : `Order status is "${order.status}" - only delivered orders are refundable (undelivered orders go to cancellation).`,
   });
 
   let inWindow = false;
@@ -63,7 +63,7 @@ export function validateRefund(
       rule: "R3",
       title: "Return window",
       passed: false,
-      detail: "Cannot evaluate window — order not delivered.",
+      detail: "Cannot evaluate window - order not delivered.",
     });
   }
 
@@ -97,7 +97,7 @@ export function validateRefund(
       requested.some((i) => i.digital)
         ? downloadedDigital.length > 0
           ? `Already downloaded (non-refundable): ${downloadedDigital.map((i) => i.name).join(", ")}.`
-          : "Digital items present but never downloaded — refundable."
+          : "Digital items present but never downloaded - refundable."
         : "No digital items in the request.",
   });
 
@@ -143,7 +143,7 @@ export function validateRefund(
     title: "High-value threshold",
     passed: !overThreshold,
     detail: overThreshold
-      ? `Refundable amount $${refundableAmount.toFixed(2)} exceeds $${HIGH_VALUE_THRESHOLD} — requires human manager approval.`
+      ? `Refundable amount $${refundableAmount.toFixed(2)} exceeds $${HIGH_VALUE_THRESHOLD} - requires human manager approval.`
       : `Refundable amount $${refundableAmount.toFixed(2)} is within the agent's $${HIGH_VALUE_THRESHOLD} authority.`,
   });
 

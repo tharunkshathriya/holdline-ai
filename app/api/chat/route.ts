@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * POST /api/chat — runs one agent turn and streams progress as SSE:
+ * POST /api/chat - runs one agent turn and streams progress as SSE:
  *   session     { id }                    once, so the client can persist it
  *   text        { delta }                 assistant tokens
  *   tool        { name, input }           agent invoked a tool
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
             encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
           );
         } catch {
-          // client disconnected — agent keeps running so the log stays complete
+          // client disconnected - agent keeps running so the log stays complete
         }
       };
 

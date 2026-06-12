@@ -152,14 +152,20 @@ function EventRow({ event }: { event: LogEvent }) {
           {time}
           {tag("retry", "text-signal-amber")}
           <span className="text-console-text/80">
-            attempt {String(d.attempt)} after {String(d.delayMs)}ms — {String(d.error)}
+            attempt {String(d.attempt)} after {String(d.delayMs)}ms - {String(d.error)}
           </span>
         </div>
       );
     case "decision": {
       const decision = String(d.decision);
+      const rail =
+        decision === "approved"
+          ? "border-signal-green"
+          : decision === "denied"
+            ? "border-signal-red"
+            : "border-signal-amber";
       return (
-        <div className={`${base} border-signal-green`}>
+        <div className={`${base} ${rail}`}>
           {time}
           {tag("decision", "text-console-text")}
           <span
@@ -217,7 +223,7 @@ export default function AdminPage() {
           setSelectedId((prev) => prev ?? data.sessions[0]?.id ?? null);
         }
       } catch {
-        /* server restarting — keep polling */
+        /* server restarting - keep polling */
       }
     };
     tick();
@@ -239,13 +245,13 @@ export default function AdminPage() {
   const stats = payload?.stats;
 
   return (
-    <div className="flex h-screen flex-col bg-console font-mono text-sm text-console-text">
-      <header className="flex items-center justify-between border-b border-console-line px-5 py-3">
+    <div data-surface="console" className="flex h-screen flex-col bg-console font-mono text-sm text-console-text">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-console-line px-5 py-3">
         <div className="flex items-baseline gap-3">
           <span className="font-display text-lg tracking-tight text-white">
             Holdline
           </span>
-          <span className="text-[11px] uppercase tracking-[0.25em] text-console-dim">
+          <span className="hidden text-[11px] uppercase tracking-[0.25em] text-console-dim sm:inline">
             agent reasoning console
           </span>
           <span className="flex items-center gap-1.5 text-[11px] text-signal-green">
@@ -269,15 +275,18 @@ export default function AdminPage() {
         </div>
       </header>
 
-      <div className="grid grid-cols-5 gap-px border-b border-console-line bg-console-line">
+      <div className="grid grid-cols-2 gap-px border-b border-console-line bg-console-line sm:grid-cols-3 md:grid-cols-5">
         {[
           { label: "sessions", value: stats?.sessions ?? 0, color: "text-white" },
           { label: "approved", value: stats?.approved ?? 0, color: "text-signal-green" },
           { label: "denied", value: stats?.denied ?? 0, color: "text-signal-red" },
           { label: "escalated", value: stats?.escalated ?? 0, color: "text-signal-amber" },
           { label: "tool calls", value: stats?.toolCalls ?? 0, color: "text-signal-cyan" },
-        ].map((s) => (
-          <div key={s.label} className="bg-console px-5 py-3">
+        ].map((s, i) => (
+          <div
+            key={s.label}
+            className={`bg-console px-5 py-3 ${i === 4 ? "col-span-2 sm:col-span-2 md:col-span-1" : ""}`}
+          >
             <p className={`text-2xl font-semibold tabular-nums ${s.color}`}>{s.value}</p>
             <p className="text-[10px] uppercase tracking-[0.2em] text-console-dim">
               {s.label}
@@ -286,15 +295,15 @@ export default function AdminPage() {
         ))}
       </div>
 
-      <div className="flex min-h-0 flex-1">
-        <aside className="console-scroll w-72 shrink-0 overflow-y-auto border-r border-console-line">
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <aside className="console-scroll max-h-44 w-full shrink-0 overflow-y-auto border-b border-console-line md:max-h-none md:w-72 md:border-b-0 md:border-r">
           {(payload?.sessions ?? []).length === 0 && (
             <p className="p-5 text-[12px] leading-relaxed text-console-dim">
               No sessions yet. Open the{" "}
               <Link href="/" className="text-signal-cyan underline">
                 customer chat
               </Link>{" "}
-              and start a refund request — every reasoning step will appear here in
+              and start a refund request - every reasoning step will appear here in
               real time.
             </p>
           )}
@@ -354,7 +363,7 @@ export default function AdminPage() {
                     type="checkbox"
                     checked={autoScroll}
                     onChange={(e) => setAutoScroll(e.target.checked)}
-                    className="accent-emerald-400"
+                    style={{ accentColor: "var(--signal-green)" }}
                   />
                   follow
                 </label>
@@ -371,7 +380,7 @@ export default function AdminPage() {
               </div>
             </>
           ) : (
-            <div className="grid flex-1 place-items-center text-console-dim">
+            <div className="grid flex-1 place-items-center px-6 text-center text-console-dim">
               select a session to inspect its reasoning trace
             </div>
           )}

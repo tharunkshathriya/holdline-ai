@@ -19,7 +19,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Holdline — AI Refund Agent for Nimbus Goods",
+  title: "Holdline - AI Refund Agent for Nimbus Goods",
   description:
     "An AI customer support agent that processes or denies e-commerce refunds against a strict policy engine, with a live reasoning console.",
 };

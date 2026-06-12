@@ -13,7 +13,7 @@ export const TOOLS: Anthropic.Tool[] = [
   {
     name: "lookup_customer",
     description:
-      "Look up a customer in the CRM by account email. Call this first, before discussing any order — policy R1 forbids disclosing order details without identifying the account. Returns the profile, tier, account standing, refund history count, and order summaries.",
+      "Look up a customer in the CRM by account email. Call this first, before discussing any order - policy R1 forbids disclosing order details without identifying the account. Returns the profile, tier, account standing, refund history count, and order summaries.",
     input_schema: {
       type: "object",
       properties: {
@@ -37,7 +37,7 @@ export const TOOLS: Anthropic.Tool[] = [
   {
     name: "validate_refund",
     description:
-      "Run the deterministic refund-policy engine (rules R1–R9) for a request. Call this BEFORE promising, denying, or processing anything. Returns per-rule pass/fail checks, whether the request is eligible, whether it requires human escalation, the exact refundable amount, and the refund method.",
+      "Run the deterministic refund-policy engine (rules R1-R9) for a request. Call this BEFORE promising, denying, or processing anything. Returns per-rule pass/fail checks, whether the request is eligible, whether it requires human escalation, the exact refundable amount, and the refund method.",
     input_schema: {
       type: "object",
       properties: {
@@ -194,7 +194,7 @@ export function executeTool(
       const customer = findCustomer(String(input.customer_email ?? ""));
       const hit = findOrder(String(input.order_id ?? ""));
       if (!customer || !hit) {
-        return { content: "Customer or order not found — cannot process.", isError: true };
+        return { content: "Customer or order not found - cannot process.", isError: true };
       }
       // Server-side guard: never trust the model's claim of eligibility.
       const revalidation = validateRefund(
@@ -215,7 +215,7 @@ export function executeTool(
           failed,
         });
         return {
-          content: `REFUSED by policy engine — this request is not eligible (${
+          content: `REFUSED by policy engine - this request is not eligible (${
             revalidation.requiresEscalation
               ? "requires human escalation"
               : "policy violation"
@@ -241,7 +241,7 @@ export function executeTool(
           amount: refund.amount,
           method: refund.method,
           items: refund.itemIds,
-          eta: "5–7 business days",
+          eta: "5-7 business days",
         }),
         isError: false,
       };
@@ -251,7 +251,7 @@ export function executeTool(
       recordDecision(
         sessionId,
         "denied",
-        `${(input.failed_rules as string[] | undefined)?.join(", ") ?? "policy"} — ${input.summary ?? ""}`
+        `${(input.failed_rules as string[] | undefined)?.join(", ") ?? "policy"} - ${input.summary ?? ""}`
       );
       return {
         content: JSON.stringify({ recorded: true, decision: "denied" }),

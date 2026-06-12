@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Customer surface — warm porcelain + deep evergreen */
+  /* Customer surface - warm porcelain + deep evergreen */
   --porcelain: #f7f4ee;
   --porcelain-deep: #efe9df;
   --ink: #1d2520;
@@ -9,12 +9,12 @@
   --evergreen-bright: #2c7a57;
   --clay: #c4582a;
 
-  /* Admin surface — mission-control dark */
+  /* Admin surface - mission-control dark */
   --console: #0c1210;
   --console-panel: #131c18;
   --console-line: #1f2c26;
   --console-text: #c9d6cf;
-  --console-dim: #6d7f76;
+  --console-dim: #8a9c92;
   --signal-green: #4ade80;
   --signal-amber: #fbbf24;
   --signal-red: #f87171;
@@ -48,6 +48,17 @@ body {
   background: var(--porcelain);
   color: var(--ink);
   font-family: var(--font-spline), sans-serif;
+}
+
+/* Keyboard focus is always visible, tuned per surface */
+:focus-visible {
+  outline: 2px solid var(--evergreen-bright);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[data-surface="console"] :focus-visible {
+  outline-color: var(--signal-cyan);
 }
 
 /* Grain overlay for the customer surface */
@@ -117,6 +128,26 @@ body {
 
 .cursor-blink {
   animation: blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .typing-dot {
+    animation: none;
+    opacity: 0.7;
+  }
+  .mic-live {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(196, 88, 42, 0.35);
+  }
+  .cursor-blink {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* thin scrollbars on the console */

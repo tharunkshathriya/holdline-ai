@@ -19,10 +19,10 @@ const TOOL_LABELS: Record<string, string> = {
 };
 
 const SAMPLE_PERSONAS = [
-  { email: "mia.torres@example.com", hint: "delivered 8 days ago — clean approval" },
-  { email: "james.okafor@example.com", hint: "41 days since delivery — out of window" },
+  { email: "mia.torres@example.com", hint: "delivered 8 days ago - clean approval" },
+  { email: "james.okafor@example.com", hint: "41 days since delivery - out of window" },
   { email: "dmitri.volkov@example.com", hint: "final-sale clearance item" },
-  { email: "sofia.marchetti@example.com", hint: "$499 espresso machine — needs escalation" },
+  { email: "sofia.marchetti@example.com", hint: "$499 espresso machine - needs escalation" },
   { email: "ethan.caldwell@example.com", hint: "already used 3 refunds this year" },
 ];
 
@@ -213,8 +213,7 @@ export default function ChatPage() {
             <p className="font-display text-2xl tracking-tight text-evergreen">
               Nimbus Goods
             </p>
-            <p className="text-xs uppercase tracking-[0.2em] text-ink/50">
-              Refunds · Holdline AI agent
+            <p className="text-xs uppercase tracking-[0.2em] text-ink/60">              Refunds · Holdline AI agent
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -243,7 +242,7 @@ export default function ChatPage() {
         <div className="mx-auto w-full max-w-3xl px-5 py-8">
           {messages.length === 0 && (
             <div className="rise mt-10">
-              <h1 className="font-display text-5xl leading-tight text-ink">
+              <h1 className="font-display text-4xl leading-tight text-balance text-ink sm:text-5xl">
                 Hi, I’m <span className="italic text-evergreen">Holdline</span>.
                 <br />
                 Let’s sort out your refund.
@@ -271,7 +270,7 @@ export default function ChatPage() {
                       >
                         {p.email}
                       </button>
-                      <span className="text-xs text-ink/45">{p.hint}</span>
+                      <span className="text-xs text-ink/60">{p.hint}</span>
                     </li>
                   ))}
                 </ul>
@@ -279,11 +278,11 @@ export default function ChatPage() {
             </div>
           )}
 
-          <div className="space-y-6">
+          <div className="space-y-6" aria-live="polite">
             {messages.map((m, idx) =>
               m.role === "user" ? (
                 <div key={idx} className="rise flex justify-end">
-                  <div className="max-w-[80%] rounded-2xl rounded-br-md bg-evergreen px-4 py-3 text-[15px] leading-relaxed text-porcelain shadow-sm">
+                  <div className="max-w-[80%] rounded-2xl rounded-br-md bg-evergreen px-4 py-3 text-[15px] leading-relaxed break-words text-porcelain shadow-sm">
                     {m.text}
                   </div>
                 </div>
@@ -318,7 +317,7 @@ export default function ChatPage() {
                       </div>
                     )}
                     {m.text ? (
-                      <div className="whitespace-pre-wrap rounded-2xl rounded-bl-md border border-ink/10 bg-white px-4 py-3 text-[15px] leading-relaxed text-ink shadow-sm">
+                      <div className="whitespace-pre-wrap rounded-2xl rounded-bl-md border border-ink/10 bg-white px-4 py-3 text-[15px] leading-relaxed break-words text-ink shadow-sm">
                         {m.text}
                         {busy && idx === messages.length - 1 && (
                           <span className="cursor-blink ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 bg-evergreen" />
@@ -362,12 +361,14 @@ export default function ChatPage() {
               }}
               rows={1}
               placeholder={listening ? "Listening…" : "Describe your refund request…"}
-              className="max-h-32 flex-1 resize-none bg-transparent px-2 py-2 text-[15px] outline-none placeholder:text-ink/35"
+              className="max-h-32 flex-1 resize-none bg-transparent px-2 py-2 text-[15px] outline-none placeholder:text-ink/55"
             />
             <button
               onClick={toggleMic}
               title={listening ? "Stop listening" : "Speak your request"}
-              className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition ${
+              aria-label={listening ? "Stop listening" : "Speak your request"}
+              aria-pressed={listening}
+              className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl transition ${
                 listening
                   ? "mic-live bg-clay text-white"
                   : "bg-porcelain-deep text-ink/60 hover:text-ink"
@@ -381,7 +382,7 @@ export default function ChatPage() {
             <button
               onClick={() => send()}
               disabled={busy || !input.trim()}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-evergreen text-porcelain transition hover:bg-evergreen-bright disabled:opacity-35"
+              aria-label="Send message" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-evergreen text-porcelain transition hover:bg-evergreen-bright disabled:cursor-not-allowed disabled:opacity-35"
               title="Send"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -389,8 +390,8 @@ export default function ChatPage() {
               </svg>
             </button>
           </div>
-          <p className="mt-2 text-center text-[11px] text-ink/35">
-            Demo store — refund decisions are made by a deterministic policy engine, not the model.
+          <p className="mt-2 text-center text-[11px] text-ink/55">
+            Demo store - refund decisions are made by a deterministic policy engine, not the model.
           </p>
         </div>
       </footer>

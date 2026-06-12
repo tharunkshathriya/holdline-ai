@@ -10,7 +10,7 @@ import type {
 } from "./types";
 
 // In-memory store, persisted on globalThis so it survives Next.js dev
-// hot-reloads. Single-process by design — this is a demo CRM, not a database.
+// hot-reloads. Single-process by design - this is a demo CRM, not a database.
 interface HoldlineStore {
   customers: Customer[];
   sessions: Map<string, AgentSession>;

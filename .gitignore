@@ -42,3 +42,9 @@ next-env.d.ts
 
 # allow the example env file
 !.env.example
+
+# local design context (not part of the deliverable)
+PRODUCT.md
+.impeccable/
+.playwright-mcp/
+*.png

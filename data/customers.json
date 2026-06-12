@@ -88,7 +88,7 @@
         "shippingFee": 4.99,
         "paymentMethod": "Visa •••• 7731",
         "items": [
-          { "id": "itm_1", "name": "Aurora Wool Coat — Clearance", "price": 139.0, "qty": 1, "finalSale": true, "digital": false, "downloaded": false }
+          { "id": "itm_1", "name": "Aurora Wool Coat - Clearance", "price": 139.0, "qty": 1, "finalSale": true, "digital": false, "downloaded": false }
         ]
       }
     ]
@@ -230,7 +230,7 @@
         "shippingFee": 5.99,
         "paymentMethod": "Visa •••• 3307",
         "items": [
-          { "id": "itm_1", "name": "Fjord Ceramic Vase — Clearance", "price": 45.0, "qty": 1, "finalSale": true, "digital": false, "downloaded": false },
+          { "id": "itm_1", "name": "Fjord Ceramic Vase - Clearance", "price": 45.0, "qty": 1, "finalSale": true, "digital": false, "downloaded": false },
           { "id": "itm_2", "name": "Birch Candle Trio", "price": 36.0, "qty": 1, "finalSale": false, "digital": false, "downloaded": false }
         ]
       }
